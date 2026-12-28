@@ -17,7 +17,7 @@ st.set_page_config(
 
 
 # =====================================
-# CUSTOM DESIGN
+# CUSTOM CSS DESIGN
 # =====================================
 
 st.markdown("""
@@ -89,14 +89,12 @@ st.markdown("""
 
 
 # =====================================
-# API KEY
+# SECURE API KEY
 # =====================================
 
 def get_api_key():
-
     try:
         return st.secrets["GROQ_API_KEY"]
-
     except Exception:
         return None
 
@@ -139,27 +137,21 @@ with st.sidebar:
 
     language = st.selectbox(
         "Report Language",
-        [
-            "English",
-            "Urdu",
-            "Roman Urdu"
-        ]
+        ["English", "Urdu", "Roman Urdu"]
     )
 
     st.divider()
 
     st.subheader("🤖 AI Model")
 
-    st.success("Groq Connected") if api_key else st.warning(
-        "API key required"
-    )
+    if api_key:
+        st.success("Groq API Key Configured")
+    else:
+        st.warning("Groq API Key Required")
 
     st.write("**Model:** GPT-OSS 120B")
-
     st.write("**Framework:** CrewAI")
-
     st.write("**Search:** DDGS")
-
     st.write("**Agents:** 1")
 
     st.divider()
